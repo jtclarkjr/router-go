@@ -401,8 +401,9 @@ bucket intended for external API calls.
 
 ## Go versions
 
-The module requires Go 1.27.0 or newer. Typed registration uses generic methods
-introduced in Go 1.27, and CI verifies the module with Go 1.27.0.
+The module requires Go 1.27.0 or newer for generic methods on `*typed.Router`.
+The preferred development toolchain is Go 1.27.5. CI reads this version from
+the `toolchain` directive in `go.mod`.
 
 See the [official Go downloads](https://go.dev/dl/) for toolchain installers.
 
@@ -418,10 +419,11 @@ go test -race ./...
 go test -cover ./...
 ```
 
-Compatibility can be checked with explicit toolchains:
+Test with both the minimum and preferred Go versions:
 
 ```bash
 GOTOOLCHAIN=go1.27.0 go test ./...
+GOTOOLCHAIN=go1.27.5 go test ./...
 ```
 
 The module, including its typed and OpenAPI packages, has no runtime

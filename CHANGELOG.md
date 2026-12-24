@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.9.1] - 2026-12-24
+
+### Fixed
+
+- `router.Version` now reports `0.9.1`. The previous release still reported
+  `0.8.0`.
+- Restored the missing changelog entry for `0.9.0`.
+
+### Changed
+
+- Development and CI now use Go 1.27.5. The minimum remains Go 1.27.0.
+- Updated `actions/checkout` to v7.0.1 and `actions/setup-go` to v7.1.0.
+  CI reads the preferred toolchain from `go.mod`.
+
+## [0.9.0] - 2026-08-27
+
+### Added
+
+- Generic registration methods on `*typed.Router` let callers register typed
+  handlers directly on the router, with optional per-operation middleware.
+- Raw handlers can use the corresponding `RegisterRaw` and `MustRegisterRaw`
+  methods and their middleware variants.
+
+### Compatibility
+
+- The minimum Go version increased from 1.24.1 to 1.27.0 for generic methods.
+- Existing package-level registration functions remain available as wrappers.
+
 ## [0.8.0] - 2026-08-18
 
 ### Added

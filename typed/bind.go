@@ -18,7 +18,7 @@ var textUnmarshalerType = reflect.TypeFor[encoding.TextUnmarshaler]()
 func bindRequest[I any](w http.ResponseWriter, req *http.Request, plan bindingPlan, requestContentType string, maxBodyBytes int64, disallowUnknownFields bool) (I, error) {
 	var zero I
 	inputType := reflect.TypeFor[I]()
-	if inputType == nil || inputType == reflect.TypeFor[Empty]() {
+	if inputType == reflect.TypeFor[Empty]() {
 		return zero, nil
 	}
 
